@@ -1,0 +1,52 @@
+version: '3.7'
+services: 
+    mysql: 
+        image: mysql:8.0
+        container_name: mysql80
+        command: --innodb-use-native-aio=0
+        restart: always
+        tty: true
+        ports: 
+            - "3306:3306"
+        environment:             
+            MYSQL_ROOT_PASSWORD: administrator
+            MYSQL_DATABASE: burgueria
+        volumes: 
+          - ./mysql:/var/lib/mysql               
+        networks: 
+            apiBurgueria: 
+                ipv4_address: 10.10.0.3
+
+    nginx: 
+        build: 
+            context: ./nginx
+            dockerfile: Dockerfile
+        container_name: nginx
+        ports: 
+            - "80:80"
+        depends_on: 
+            - api
+            - mysql    
+        networks: 
+            apiBurgueria: 
+                ipv4_address: 10.10.0.2
+        
+
+    api: 
+        build: 
+            context: .
+            dockerfile: node.Dockerfile
+        container_name: api
+        networks: 
+            apiBurgueria: 
+                ipv4_address: 10.10.0.4
+
+networks: 
+    apiBurgueria:         
+        ipam:
+            config: 
+                - subnet: 10.10.0.0/16
+                  gateway: 10.10.0.1   
+
+volumes: 
+  dbapibur:                   
