@@ -4,6 +4,6 @@ import { RepositoryInterface } from "./RepositoryInterface";
 
 export default interface CategoriesRepositoryInterface 
 extends RepositoryInterface<Categories, CreationAttributes<Categories>> {
-    findByNane(name: string): Promise<Categories>;
+    findByName(name: string): Promise<Categories>;
     destroy(id: number): Promise<void>;
 }

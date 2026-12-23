@@ -1,7 +1,9 @@
 import { CreationAttributes } from "@sequelize/core/_non-semver-use-at-your-own-risk_/model.js";
 import { Categories } from "../../models/Categories";
 import { CategoriesRepositoryInterface } from "./CategoriesRepositoryInterface";
+import { injectable } from "tsyringe";
 
+@injectable()
 export default class CategoriesRepository implements CategoriesRepositoryInterface {
     async create(entity: CreationAttributes<Categories>): Promise<void> {
         await Categories.create({
